@@ -50,13 +50,13 @@ const debounceTimeout = 800;
 export default function EditEmployee({ params }: EditEmployeeProps) {
   const isMobile = useIsMobile();
   const [form] = Form.useForm();
-  // const dispatch = useDispatch();
-  // const { readOnlyField } = useAppSelector((state) => state.utilsSlice);
+  const dispatch = useDispatch();
+  const { readOnlyField } = useAppSelector((state) => state.utilsSlice);
 
   const router = useRouter();
-  // const { employee } = useAppSelector((state) => state.companySlice);
+  const { employee } = useAppSelector((state) => state.companySlice);
 
-  // const [companies, setCompanies] = React.useState<OptionProps[]>([]);
+  const [companies, setCompanies] = React.useState<OptionProps[]>([]);
   // const [departments, setDepartments] = React.useState<DepartmentResponse[]>(
   //   []
   // );
@@ -65,24 +65,24 @@ export default function EditEmployee({ params }: EditEmployeeProps) {
   //   CompanyPositionResponse[]
   // >([]);
   // const { cities } = useSelector((state: any) => state.locationSlice);
-  // const [search, setSearch] = useState("");
-  // const [isFetching, setIsFetching] = useState(false);
+  const [search, setSearch] = useState("");
+  const [isFetching, setIsFetching] = useState(false);
   const [request, setRequest] = useState<UpsertEmployeeRequest>({
     name: "",
     code: "",
   });
 
-  // const getEmployeeDetail = useCallback(() => {
-  //   CompanyUseCase.GetEmployeeDetail(params.id, dispatch);
-  // }, [params.id, dispatch]);
+  const getEmployeeDetail = useCallback(() => {
+    CompanyUseCase.GetEmployeeDetail(params.id, dispatch);
+  }, [params.id, dispatch]);
 
-  // const EditEmployee: FormProps<UpsertEmployeeRequest>["onFinish"] = (
-  //   value
-  // ) => {
-  //   CompanyUseCase.UpdateEmployee(params.id, value, dispatch).then(() => {
-  //     router.push("/employee");
-  //   });
-  // };
+  const EditEmployee: FormProps<UpsertEmployeeRequest>["onFinish"] = (
+    value
+  ) => {
+    CompanyUseCase.UpdateEmployee(params.id, value, dispatch).then(() => {
+      router.push("/employee");
+    });
+  };
 
   // const getAllCities = useCallback(() => {
   //   const request: FindDataRequest = {
@@ -170,33 +170,33 @@ export default function EditEmployee({ params }: EditEmployeeProps) {
   //   }));
   // }, [branches]);
 
-  // useEffect(() => {
-  //   getEmployeeDetail();
-  //   Companies();
-  //   getAllCities();
-  // }, [getEmployeeDetail, getAllCities, Companies]);
+  useEffect(() => {
+    getEmployeeDetail();
+    // Companies();
+    // getAllCities();
+  }, [getEmployeeDetail]);
 
-  // useEffect(() => {
-  //   if (employee) {
-  //     form.setFieldsValue({
-  //       ...employee,
-  //       name: employee.nama_karyawan,
-  //       employee_code: employee.code_karyawan ?? null,
-  //     });
+  useEffect(() => {
+    if (employee) {
+      form.setFieldsValue({
+        ...employee,
+        name: employee.nama_karyawan,
+        employee_code: employee.code_karyawan ?? null,
+      });
 
-  //     // if (employee.company_id) {
-  //     //   BranchCompany({ company_id: employee.company_id });
-  //     //   Departments({ company_id: employee.company_id });
-  //     //   CompanyPositions({ company_id: employee.company_id });
-  //     // }
-  //   }
-  // }, [form, employee, BranchCompany, Departments, CompanyPositions]);
+      // if (employee.id) {
+      //   BranchCompany({ company_id: employee.id });
+      //   Departments({ company_id: employee.id });
+      //   CompanyPositions({ company_id: employee.id });
+      // }
+    }
+  }, [form, employee]);
 
-  // const { readOnlyFieldModule, handlePlaceHolderField, handleReadOnlyField } =
-  //   UseReadyOnlyField({
-  //     moduleName: ModuleEnum.EmployeeModule,
-  //     readOnlyField,
-  //   });
+  const { readOnlyFieldModule, handlePlaceHolderField, handleReadOnlyField } =
+    UseReadyOnlyField({
+      moduleName: ModuleEnum.EmployeeModule,
+      readOnlyField,
+    });
 
   // const handleChangeCompany = (value: string) => {
   //   Departments({ company_id: value });
@@ -227,7 +227,7 @@ export default function EditEmployee({ params }: EditEmployeeProps) {
             <Row gutter={[16, 16]}>
               <Col span={isMobile ? 24 : 8}>
                 <Form.Item
-                  name="employee_code"
+                  name="code"
                   initialValue={null}
                   required
                   rules={[
